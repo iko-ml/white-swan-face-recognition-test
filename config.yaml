@@ -1,0 +1,32 @@
+# Face Recognition Pipeline Configuration
+
+# ============================================================================
+# File Paths
+# ============================================================================
+paths:
+  embeddings: data/models/embeddings.pkl          # Face embeddings file
+  detected_faces: data/cache/detected_faces       # Pass 1: Detected faces cache
+  default_video: data/input/nimbus.mp4            # Default input video
+  output: data/output                             # Pass 2: Annotated video output
+  training_data: data/training-data               # Training images directory
+
+# ============================================================================
+# Detection Settings (Pass 1)
+# ============================================================================
+detection:
+  confidence_threshold: 0.9        # 0.0-1.0: Higher = stricter, fewer false positives
+  process_every_n_frames: 3        # Process every Nth frame (1 = all frames)
+
+# ============================================================================
+# Recognition Settings (Pass 2)
+# ============================================================================
+recognition:
+  similarity_threshold: 0.58        # 0.0-1.0: Higher = stricter, higher accuracy
+  process_every_n_frames: 3         # Must match detection.process_every_n_frames
+  
+  optimization:
+    batch_size: 8                   # Embedding batch size (8-16 GPU, 4-8 CPU)
+    temporal_smoothing_frames: 3    # Frame smoothing (0 = disabled, 1-10 = frames)
+    align_faces: true                # Face alignment (must match training!)
+    bbox_overlap_threshold: 0.3     # Bbox overlap for temporal smoothing (0.0-1.0)
+    vote_threshold_multiplier: 0.6  # Vote threshold multiplier for smoothing (0.0-1.0)
